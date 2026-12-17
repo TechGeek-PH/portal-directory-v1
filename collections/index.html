@@ -9,7 +9,26 @@ const URL_BASE='https://tcexzfztdgximrzuosqs.supabase.co', KEY='sb_publishable_8
 const el=id=>document.getElementById(id), money=n=>n==null?'—':Number(n).toLocaleString('en-PH',{style:'currency',currency:'PHP'});let token='', records=[], requestGeneration=0;
 const msg=t=>el('message').textContent=t;
 async function api(path,body,auth=false){const headers={'apikey':KEY,'Content-Type':'application/json'};if(auth){if(!token)throw Error('Sign in again.');headers.Authorization='Bearer '+token;}const res=await fetch(URL_BASE+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store'});if(!res.ok){if(res.status===401||res.status===403)throw Error('Access denied or session expired.');const e=await res.json().catch(()=>({}));throw Error(e.code==='22023'?String(e.message):'Request failed. Check account or refresh.');}return res.json();}
-function closeDetail(){if(el('clientDialog').open)el('clientDialog').close();el('detailBody').replaceChildren();}function clear(){closeDetail();requestGeneration++;token='';records=[];el('rows').replaceChildren();el('summary').replaceChildren();el('dashboard').hidden=true;el('setup').hidden=true;el('login').hidden=false;el('password').value='';}
+function closeDetail(){if(el('clientDialog').open)el('clientDialog').close();el('detailBody').replaceChildren();}
+function manilaMonth(){
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit'}).formatToParts(new Date());
+ return parts.find(p=>p.type==='year').value+'-'+parts.find(p=>p.type==='month').value;
+}
+function clear(){
+ requestGeneration++;
+ token='';
+ records=[];
+ closeDetail();
+ el('dashboard').hidden=true;
+ el('setup').hidden=true;
+ el('login').hidden=false;
+ for(const id of ['password','newPassword','email','search'])el(id).value='';
+ el('filter').value='all';
+ el('period').value=manilaMonth();
+ el('agentCaption').textContent='';
+ el('rows').replaceChildren();
+ el('summary').replaceChildren();
+}
 function node(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!=null)e.textContent=String(value);return e;}
 function detail(label,value){const line=node('div','detail-line');line.append(node('span','',label),node('strong','',value));return line;}
 function render(){
@@ -30,7 +49,11 @@ function render(){
   if(Array.isArray(r.open_bill_details)&&r.open_bill_details.length){const details=node('details','bill-details'),s=node('summary','','View unpaid billing months ('+r.open_bill_details.length+')');details.append(s);for(const b of r.open_bill_details)details.append(detail(b.billing_period+' · '+b.status,money(b.balance)));tile.append(details);}
   if(r.report_status)tile.append(node('div','tile-note',r.report_status+' · '+(r.turnover_received!=null?money(r.turnover_received)+' received':money(r.reported_amount))+(r.report_note?' · '+r.report_note:'')));
   const commission=node('div','commission-line');commission.append(detail('Commission this month',money(r.commission)),detail('Commission tag',r.commission_tag||r.commission_status||'—'),detail('Total earned through month',money(r.commission_earned_total)),detail('Unsettled through month',money(r.commission_unsettled_total)),detail('Settled through month',money(r.commission_settled_total)));tile.append(commission);if(r.expected_net_turnover!=null){const turnover=node('div','tile-note');turnover.append(detail('Expected net cash turnover',money(r.expected_net_turnover)));tile.append(turnover);}
-  if(r.oldest_outstanding_month&&r.oldest_outstanding_month<el('period').value){const earlier=node('div','tile-note','Collect the oldest unpaid month first: '+r.oldest_outstanding_month+'.');const go=node('button','tile-action','Open '+r.oldest_outstanding_month);go.type='button';go.onclick=()=>{el('period').value=r.oldest_outstanding_month;load().catch(e=>msg(e.message));};earlier.append(go);tile.append(earlier);}
+  if(r.oldest_outstanding_month&&r.oldest_outstanding_month<el('period').value){const earlier=node('div','tile-note','Collect the oldest unpaid month first: '+r.oldest_outstanding_month+'.');const go=node('button','tile-action','Open '+r.oldest_outstanding_month);go.type='button';go.onclick=()=>{
+    el('filter').value='all';
+    el('period').value=r.oldest_outstanding_month;
+    el('period').onchange();
+  };earlier.append(go);tile.append(earlier);}
   if(r.can_report||r.can_withdraw){const btn=node('button','tile-action '+(r.can_withdraw?'withdraw':''),r.can_withdraw?'Withdraw report':'Report '+money(r.balance)+' received');btn.type='button';btn.onclick=()=>reportPayment(r,btn);tile.append(btn);}
   else if(r.billing_status==='PAID')tile.append(node('div','locked-label','🔒 Posted payment locked'));
   const overview=node('button','client-tile client-overview '+(due(r)>0.005?'has-balance':r.billing_id?'paid':''));
@@ -51,13 +74,65 @@ async function reportPayment(r,b){
  if(!confirm(withdrawal?'Withdraw your pending report? The actual bill will not change.':'Confirm actual receipt of '+money(r.balance)+'? This report requires Admin posting and will not mark the bill paid.'))return;
  const note=prompt(withdrawal?'Reason for withdrawing the report:':'Collection note / receipt reference:');
  if(!note||!note.trim())return;
- b.disabled=true;msg('');
- try{await api('/rest/v1/rpc/tg_legacy_payment_report_action',{p_billing_id:r.billing_id,p_action:withdrawal?'WITHDRAW':'REPORT',p_expected_amount:Number(r.balance),p_note:note.trim()},true);await load();msg(withdrawal?'Report withdrawn. Actual billing unchanged.':'Cash receipt reported. Admin posting required.');}catch(e){msg(e.message);b.disabled=false;}
+ const generation=requestGeneration;
+ b.disabled=true;
+ msg('');
+ const success=withdrawal?'Report withdrawn. Actual billing unchanged.':'Cash receipt reported. Admin posting required.';
+ let accepted=false;
+ try{
+   await api('/rest/v1/rpc/tg_legacy_payment_report_action',{
+     p_billing_id:r.billing_id,
+     p_action:withdrawal?'WITHDRAW':'REPORT',
+     p_expected_amount:Number(r.balance),
+     p_note:note.trim()
+   },true);
+   if(generation!==requestGeneration)return;
+   accepted=true;
+   closeDetail();
+   records=[];
+   el('rows').replaceChildren();
+   el('summary').replaceChildren();
+   if(await load())msg(success);
+ }catch(e){
+   if(accepted){
+     clear();
+     msg(success+' Refresh failed. Sign in again to check the updated status.');
+   }else if(generation===requestGeneration){
+     closeDetail();
+     records=[];
+     el('rows').replaceChildren();
+     el('summary').replaceChildren();
+     msg(e.message+' Refresh and check the report status before trying again.');
+   }
+ }
 }
-async function load(){const generation=++requestGeneration;const d=await api('/rest/v1/rpc/tg_legacy_collections_dashboard_v4',{p_period:el('period').value},true);if(generation!==requestGeneration||!token)return;records=d.rows||[];const collectors=[...new Set(records.map(r=>r.collector).filter(Boolean))];el('agentCaption').textContent=(d.admin?'Admin view: ': 'Assigned clients: ')+(collectors.join(', ')||'No linked accounts');render();}
-el('period').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit'}).slice(0,7);if(!el('period').value){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit'}).formatToParts(new Date());el('period').value=parts.find(p=>p.type==='year').value+'-'+parts.find(p=>p.type==='month').value;}
+async function load(){
+ const generation=++requestGeneration;
+ let data;
+ try{
+   data=await api('/rest/v1/rpc/tg_legacy_collections_dashboard_v4',{p_period:el('period').value},true);
+ }catch(e){
+   if(generation!==requestGeneration||!token)return false;
+   throw e;
+ }
+ if(generation!==requestGeneration||!token)return false;
+ records=data.rows||[];
+ const collectors=[...new Set(records.map(r=>r.collector).filter(Boolean))];
+ el('agentCaption').textContent=(data.admin?'Admin view: ': 'Assigned clients: ')+(collectors.join(', ')||'No linked accounts');
+ render();
+ return true;
+}
+el('period').value=manilaMonth();
 el('signIn').addEventListener('submit',async e=>{e.preventDefault();msg('');el('signInButton').disabled=true;try{const d=await api('/auth/v1/token?grant_type=password',{email:el('email').value,password:el('password').value});token=d.access_token;el('password').value='';await load();el('login').hidden=true;el('dashboard').hidden=false;}catch(err){clear();msg(err.message);}finally{el('signInButton').disabled=false;}});
-el('logout').onclick=()=>{const old=token;clear();msg('');if(old)fetch(URL_BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+old}}).catch(()=>{});};el('search').oninput=render;el('filter').onchange=render;el('closeDetail').onclick=closeDetail;el('clientDialog').addEventListener('close',()=>{if(!el('clientDialog').open)el('detailBody').replaceChildren();});el('collectionTabs').addEventListener('click',e=>{const tab=e.target.closest('[data-filter]');if(!tab)return;el('filter').value=tab.dataset.filter;render();});el('refresh').onclick=el('period').onchange=()=>load().catch(e=>{clear();msg(e.message);});
+el('logout').onclick=()=>{const old=token;clear();msg('');if(old)fetch(URL_BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+old}}).catch(()=>{});};el('search').oninput=render;el('filter').onchange=render;el('closeDetail').onclick=closeDetail;el('clientDialog').addEventListener('close',()=>{if(!el('clientDialog').open)el('detailBody').replaceChildren();});el('collectionTabs').addEventListener('click',e=>{const tab=e.target.closest('[data-filter]');if(!tab)return;el('filter').value=tab.dataset.filter;render();});el('refresh').onclick=el('period').onchange=async()=>{
+ closeDetail();
+ records=[];
+ el('rows').replaceChildren();
+ el('summary').replaceChildren();
+ msg('');
+ try{await load();}
+ catch(e){clear();msg(e.message);}
+};
 
 // Invite/recovery links use Supabase's verified session, never email alone.
 const inviteFragment=new URLSearchParams(location.hash.slice(1));
