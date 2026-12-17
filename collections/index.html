@@ -3,7 +3,32 @@
 
 :root{--navy:#064f83;--ink:#172b42;--blue:#087bbb;--red:#c91448;--line:#dae3ee;--muted:#63758a;--green:#08785d}body{background:#eef3f9;color:var(--ink)}header{background:white;color:var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:14px clamp(16px,4vw,42px)}header img{width:190px;max-width:44vw;height:55px;object-fit:contain}header .brand-title{border-left:1px solid var(--line);padding-left:18px;font-weight:700;font-size:16px}header .brand-title small{display:block;font-weight:400}main{max-width:1440px;padding:clamp(12px,3vw,30px)}.panel{box-shadow:0 3px 12px #12345a08;border-radius:14px}.summary{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.metric{background:#f3f7fc;border:1px solid var(--line)}.metric strong{color:var(--navy)}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.toolbar label{margin:0 0 4px;font-size:13px;color:var(--muted)}.toolbar>div{flex:1;min-width:160px}.toolbar input,.toolbar select{width:100%;background:white}.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;align-items:start}.client-tile{background:white;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;padding:18px;box-shadow:0 3px 12px #12345a0a;min-width:0}.client-tile.has-balance{border-top-color:#c97917}.client-tile.paid{border-top-color:var(--green)}.tile-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.tile-head h2{font-size:18px;line-height:1.25;margin:3px 0 6px;overflow-wrap:anywhere}.eyebrow{font-size:12px;color:var(--muted);font-weight:650;letter-spacing:.04em}.status{font-size:11px;font-weight:750;background:#e7f0f9;color:var(--navy);padding:6px 8px;border-radius:6px;text-align:center;max-width:46%;overflow-wrap:anywhere}.status.paid{color:var(--green);background:#e4f5ed}.status.due{color:#97520b;background:#fff2db}.amount-panel{background:#f2f7fc;border:1px solid #dce7f2;border-radius:10px;padding:14px;margin:14px 0}.amount-panel small{display:block}.amount-panel strong{font-size:28px;color:var(--navy);font-variant-numeric:tabular-nums;display:block;margin-top:4px}.detail-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}.detail-line span:first-child{color:var(--muted)}.detail-line strong{text-align:right;font-variant-numeric:tabular-nums}.tile-note{font-size:12px;color:#765019;background:#fff7e9;border-radius:7px;padding:9px;margin:10px 0;overflow-wrap:anywhere}.tile-action{margin-top:14px;width:100%}.tile-action.withdraw{background:#fff;color:#b62045;border:1px solid #e3a1af}.locked-label{color:var(--green);font-weight:650;font-size:13px;padding:12px 0 0}.bill-details{margin-top:12px;font-size:13px}.bill-details summary{cursor:pointer;color:var(--navy);font-weight:600}.bill-details .detail-line{font-size:12px}.commission-line{margin-top:12px;border-radius:8px;background:#f1f5f9;padding:9px;font-size:12px;overflow-wrap:anywhere}.empty{padding:24px;color:var(--muted);text-align:center;grid-column:1/-1}@media(max-width:560px){header{gap:12px}header img{height:44px}header .brand-title{font-size:13px;padding-left:12px}main{padding:12px}.client-tile{padding:15px}.toolbar>div{min-width:130px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:19px}.amount-panel strong{font-size:26px}}
 .collection-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}.collection-tab{border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:650}.collection-tab.active{background:var(--navy);color:white;border-color:var(--navy)}.client-overview{width:100%;text-align:left;background:white;color:var(--ink);cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--blue);padding:16px;min-height:175px}.client-overview.has-balance{border-top-color:#c97917}.client-overview.paid{border-top-color:var(--green)}.client-overview:hover{box-shadow:0 4px 14px #12345a20}.client-overview .tile-head h2{margin:5px 0;font-size:18px}.client-overview .amount-panel{margin:10px 0}.client-overview .amount-panel strong{font-size:24px}.open-label{color:var(--navy);font-size:13px;font-weight:650}dialog{width:min(650px,calc(100vw - 24px));max-height:90vh;border:1px solid var(--line);border-radius:16px;padding:0;background:white;color:var(--ink);overflow:auto}dialog::backdrop{background:#102b467d}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:1}.dialog-head button{background:#edf3f9;color:var(--navy)}#detailBody{padding:12px}#detailBody .client-tile{border:0;box-shadow:none;padding:8px}.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.detail-actions button{flex:1}.agent-caption{color:var(--muted);margin:0 0 12px}@media(max-width:560px){dialog{margin:auto auto 0;max-height:94vh;width:100%;border-radius:16px 16px 0 0}.collection-tab{flex:1 1 40%}.client-overview{min-height:150px}}
-</style></head><body><header><img src="/assets/TechGeekPH%20-%20logo.png" alt="TechGeekPH Solutions &amp; Services Inc."><div class="brand-title">Legacy Collections<small>Agent billing workspace</small></div></header><main><section class="panel" id="login"><h1>Agent sign in</h1><form id="signIn"><label for="email">Registered email</label><input id="email" type="email" required autocomplete="username"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"><p><button id="signInButton">Sign in</button></p></form><small>Access is limited to authorized agent assignments.</small></section><section class="panel" id="setup" hidden style="max-width:440px;margin:40px auto"><h1>Set your password</h1><form id="setupForm"><label for="newPassword">New password (at least 12 characters)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" required><p><button id="setupButton">Save password</button></p></form><small>Use the invitation sent to your registered email.</small></section><p role="status" id="message"></p><section id="dashboard" hidden><div class="panel"><button id="logout" style="float:right">Sign out</button><h1>Collections</h1><p class="agent-caption" id="agentCaption">Only your assigned client accounts are shown.</p><div class="notice">Payment reports are pending Admin posting. Reporting or withdrawing a payment does not change the actual bill or prevent disconnection. Posted payments are locked.</div><div class="toolbar"><div><label for="period">Billing month</label><input type="month" id="period"></div><div><label for="search">Search client</label><input id="search" placeholder="Account number or name"></div><div><label for="filter">Payment filter</label><select id="filter"><option value="all">All clients</option><option value="due">Outstanding balance</option><option value="paid">Paid with no balance</option><option value="pending">Pending Admin Posting</option><option value="turnover">For Turnover</option><option value="received">Cash Received</option><option value="missing">No current bill</option><option value="partial">Partial payment</option><option value="review">Admin review</option></select></div><button id="refresh" type="button">Refresh</button></div><div id="summary" class="summary"></div></div><div class="collection-tabs" id="collectionTabs" aria-label="Collection views"><button type="button" class="collection-tab active" data-filter="all" aria-pressed="true">Monthly Billing</button><button type="button" class="collection-tab" data-filter="due" aria-pressed="false">All Due / Arrears</button><button type="button" class="collection-tab" data-filter="paid" aria-pressed="false">Paid</button><button type="button" class="collection-tab" data-filter="pending" aria-pressed="false">Pending Admin Posting</button><button type="button" class="collection-tab" data-filter="turnover" aria-pressed="false">For Turnover</button><button type="button" class="collection-tab" data-filter="received" aria-pressed="false">Cash Received</button></div><div id="rows" class="tile-grid" aria-live="polite"></div></section><dialog id="clientDialog" aria-labelledby="detailTitle"><div class="dialog-head"><strong id="detailTitle">Account details</strong><button type="button" id="closeDetail" aria-label="Close account details">Close ×</button></div><div id="detailBody"></div></dialog></main><script>
+.turnover-box{margin:14px 0;border:1px solid #b9d4ec;border-radius:12px;background:white;overflow:hidden}
+.turnover-box>summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;cursor:pointer;padding:14px;background:#e8f4ff;color:#074b7a;font-size:15px;font-weight:650}
+.turnover-box>summary::before{content:'+';font-size:21px;line-height:1}
+.turnover-box[open]>summary::before{content:'−'}
+.turnover-box>summary strong{margin-left:auto;color:#075c50}
+.turnover-body{padding:14px}
+.turnover-scope{margin:0;color:#133755;font-weight:700;overflow-wrap:anywhere}
+.turnover-help,.turnover-alert{font-size:13px;line-height:1.5;color:#435975;margin:7px 0 12px}
+.turnover-alert{padding:10px;background:#fff4e5;color:#8c410c;border-radius:6px}
+.turnover-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.turnover-stat{display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:12px;color:#3d5571;background:#f1f5fa;border-radius:8px;font-size:13px;overflow-wrap:anywhere}
+.turnover-stat strong{font-size:18px;color:#0b4167}
+.turnover-stat[data-total=net]{background:#e0f6ef;color:#075c50}
+.turnover-stat[data-total=net] strong{color:inherit}
+.turnover-line{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;padding:10px 0;border-top:1px solid #d9e2ed;font-size:14px;overflow-wrap:anywhere;break-inside:avoid}
+.turnover-line strong:last-child{text-align:right}
+.turnover-print{margin-top:8px}
+@media(max-width:570px){.turnover-body{padding:10px}.turnover-box>summary strong{margin-left:24px;width:100%}.turnover-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.turnover-stat{padding:9px}.turnover-stat strong{font-size:16px}.turnover-line{grid-template-columns:1fr auto;gap:3px}.turnover-line span{grid-row:2;grid-column:1/-1;color:#54627b;font-size:13px}}
+@media print{
+ body.print-turnover{background:white}
+ body.print-turnover>:not(main),.print-turnover main>:not(#dashboard),.print-turnover #dashboard>:not(.panel),.print-turnover #dashboard>.panel>:not(#turnoverReport),.print-turnover .turnover-print,.print-turnover summary::before{display:none!important}
+ .print-turnover main,.print-turnover #dashboard>.panel,.print-turnover .turnover-box{padding:0;margin:0;border:0;overflow:visible;box-shadow:none}
+ .print-turnover .turnover-body{padding:0}
+ .print-turnover .turnover-totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style></head><body><header><img src="/assets/TechGeekPH%20-%20logo.png" alt="TechGeekPH Solutions &amp; Services Inc."><div class="brand-title">Legacy Collections<small>Agent billing workspace</small></div></header><main><section class="panel" id="login"><h1>Agent sign in</h1><form id="signIn"><label for="email">Registered email</label><input id="email" type="email" required autocomplete="username"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"><p><button id="signInButton">Sign in</button></p></form><small>Access is limited to authorized agent assignments.</small></section><section class="panel" id="setup" hidden style="max-width:440px;margin:40px auto"><h1>Set your password</h1><form id="setupForm"><label for="newPassword">New password (at least 12 characters)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" required><p><button id="setupButton">Save password</button></p></form><small>Use the invitation sent to your registered email.</small></section><p role="status" id="message"></p><section id="dashboard" hidden><div class="panel"><button id="logout" style="float:right">Sign out</button><h1>Collections</h1><p class="agent-caption" id="agentCaption">Only your assigned client accounts are shown.</p><div class="notice">Payment reports are pending Admin posting. Reporting or withdrawing a payment does not change the actual bill or prevent disconnection. Posted payments are locked.</div><div class="toolbar"><div><label for="period">Billing month</label><input type="month" id="period"></div><div><label for="search">Search client</label><input id="search" placeholder="Account number or name"></div><div><label for="filter">Payment filter</label><select id="filter"><option value="all">All clients</option><option value="due">Outstanding balance</option><option value="paid">Paid with no balance</option><option value="pending">Pending Admin Posting</option><option value="turnover">For Turnover</option><option value="received">Cash Received</option><option value="missing">No current bill</option><option value="partial">Partial payment</option><option value="review">Admin review</option></select></div><button id="refresh" type="button">Refresh</button></div><div id="turnoverReport" hidden></div><div id="summary" class="summary"></div></div><div class="collection-tabs" id="collectionTabs" aria-label="Collection views"><button type="button" class="collection-tab active" data-filter="all" aria-pressed="true">Monthly Billing</button><button type="button" class="collection-tab" data-filter="due" aria-pressed="false">All Due / Arrears</button><button type="button" class="collection-tab" data-filter="paid" aria-pressed="false">Paid</button><button type="button" class="collection-tab" data-filter="pending" aria-pressed="false">Pending Admin Posting</button><button type="button" class="collection-tab" data-filter="turnover" aria-pressed="false">For Turnover</button><button type="button" class="collection-tab" data-filter="received" aria-pressed="false">Cash Received</button></div><div id="rows" class="tile-grid" aria-live="polite"></div></section><dialog id="clientDialog" aria-labelledby="detailTitle"><div class="dialog-head"><strong id="detailTitle">Account details</strong><button type="button" id="closeDetail" aria-label="Close account details">Close ×</button></div><div id="detailBody"></div></dialog></main><script>
 'use strict';
 const URL_BASE='https://tcexzfztdgximrzuosqs.supabase.co', KEY='sb_publishable_8H8_S7NTWvzPCLvYUe2C4g_k3Ltjfiz';
 const el=id=>document.getElementById(id), money=n=>n==null?'—':Number(n).toLocaleString('en-PH',{style:'currency',currency:'PHP'});let token='', records=[], requestGeneration=0;
@@ -27,13 +52,107 @@ function clear(){
  el('period').value=manilaMonth();
  el('agentCaption').textContent='';
  el('rows').replaceChildren();
- el('summary').replaceChildren();
+ el('summary').replaceChildren();clearReport();
 }
 function node(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!=null)e.textContent=String(value);return e;}
 function detail(label,value){const line=node('div','detail-line');line.append(node('span','',label),node('strong','',value));return line;}
 const needsReview=r=>r.report_status==='REVIEW_REVERSAL'||r.commission_status==='REVIEW_REVERSAL';
 const monthlyCommission=r=>r.commission_status==='REVIEW_REVERSAL'?0:Number(r.commission||0);
 const isPartial=r=>r.payment_source==='PARTIAL PAYMENT';
+// Build one report from the assignment-scoped dashboard response. Monetary sums use centavos.
+function asCentavos(value){
+ if(typeof value!=='number'&&typeof value!=='string')return null;
+ if(!/^\d+(?:\.\d{1,2}0*)?$/.test(String(value)))return null;
+ const amount=Math.round(Number(value)*100);
+ return Number.isSafeInteger(amount)?amount:null;
+}
+function turnoverForMonth(rows,period){
+ const counts=new Map();
+ for(const r of rows)if(r.billing_id)counts.set(r.billing_id,(counts.get(r.billing_id)||0)+1);
+ const totals={gross:0,deduction:0,net:0,pending:0,received:0,review:0};
+ const lines=[];
+ for(const r of rows){
+  const status=r.report_status;
+  if(!status&&!needsReview(r)&&r.expected_net_turnover==null&&r.turnover_received==null)continue;
+  const gross=asCentavos(r.reported_amount);
+  const net=asCentavos(r.expected_net_turnover);
+  const received=asCentavos(r.turnover_received);
+  const recorded=!!r.billing_id&&counts.get(r.billing_id)===1&&r.billing_period===period;
+  const confirmed=r.billing_status==='PAID'&&r.payment_source==='AGENT COLLECTION — ADMIN CONFIRMED';
+  let label='Admin review',amount=null;
+  if(recorded&&!needsReview(r)&&gross>0){
+   if(status==='FOR TURNOVER'&&confirmed&&net!==null&&net<=gross&&r.turnover_received==null){
+    const deduction=gross-net;
+    const expected=r.commission_tag==='COMMISSION FOR DEDUCTION — TURNOVER PENDING'?asCentavos(r.commission):0;
+    if(deduction===expected){
+     totals.gross+=gross;
+     totals.deduction+=deduction;
+     totals.net+=net;
+     label='For turnover';amount=net;
+    }
+   }else if(status==='PENDING ADMIN POSTING'&&r.expected_net_turnover==null&&r.turnover_received==null&&
+            !isPartial(r)&&r.billing_status!=='PAID'&&gross===asCentavos(r.balance)){
+    totals.pending+=gross;
+    label='Pending Admin posting';amount=gross;
+   }else if(status==='CASH RECEIVED'&&confirmed&&received!==null&&received<=gross&&r.expected_net_turnover==null){
+    totals.received+=received;
+    label='Received by Admin';amount=received;
+   }
+  }
+  if(amount===null)totals.review++;
+  lines.push({account:r.account_no,collector:r.collector,label,amount});
+ }
+ return {totals,lines};
+}
+function clearReport(){
+ el('turnoverReport').replaceChildren();
+ el('turnoverReport').hidden=true;
+ document.body.classList.remove('print-turnover');
+}
+function renderReport(){
+ const report=el('turnoverReport');
+ const period=el('period').value;
+ const {totals,lines}=turnoverForMonth(records,period);
+ const opened=!!report.querySelector('details[open]');
+ clearReport();
+ if(!records.length)return totals;
+ const box=node('details','turnover-box');
+ box.open=opened;
+ const header=node('summary','');
+ header.append(node('span','','Turnover report · '+period),node('strong','',money(totals.net/100)+' to remit'));
+ const body=node('div','turnover-body');
+ const collectors=[...new Set(records.map(r=>r.collector).filter(Boolean))];
+ body.append(node('p','turnover-scope','Assigned accounts · '+collectors.join(', ')),
+  node('p','turnover-help','All assignments for this billing month, regardless of search or filter. Payment dates may differ.'));
+ const breakdown=node('div','turnover-totals');
+ for(const [key,label] of [['gross','Confirmed for turnover'],['deduction','Commission deduction'],['net','Net to remit'],['pending','Pending Admin posting'],['received','Received by Admin'],['review','Items for review']]){
+  const stat=node('div','turnover-stat');
+  stat.dataset.total=key;
+  stat.append(node('span','',label),node('strong','',key==='review'?String(totals.review):money(totals[key]/100)));
+  breakdown.append(stat);
+ }
+ body.append(breakdown,node('p','turnover-help','Net equals confirmed cash awaiting turnover less its commission deduction. Pending, received and review items are excluded.'));
+ if(totals.review)body.append(node('p','turnover-alert','Ask Admin to reconcile flagged items before remitting cash.'));
+ const list=node('div','turnover-lines');
+ for(const item of lines){
+  const line=node('div','turnover-line');
+  line.append(node('strong','',item.account+(collectors.length>1?' · '+item.collector:'')),
+   node('span','',item.label),node('strong','',item.amount===null?'—':money(item.amount/100)));
+  list.append(line);
+ }
+ if(!lines.length)list.append(node('p','turnover-help','No collection reports for this billing month.'));
+ body.append(list);
+ const print=node('button','turnover-print','Print report');
+ print.type='button';
+ print.onclick=()=>{
+  if(!box.isConnected||!records.length)return;
+  document.body.classList.add('print-turnover');
+  try{window.print();}finally{document.body.classList.remove('print-turnover');}
+ };
+ body.append(print);
+ box.append(header,body);report.append(box);report.hidden=false;
+ return totals;
+}
 function render(){
  closeDetail();const term=el('search').value.trim().toLowerCase(),filter=el('filter').value;for(const tab of el('collectionTabs').querySelectorAll('[data-filter]')){const active=tab.dataset.filter===filter;tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active));}
  const due=r=>Number(r.total_through_period||0);
@@ -78,7 +197,8 @@ function render(){
   el('rows').append(overview);
  }
  if(!visible.length)el('rows').append(node('div','empty','No clients match this filter.'));
- el('summary').replaceChildren();for(const [label,val] of [['Assigned clients',new Set(records.map(r=>r.account_no)).size],['Current bills',records.filter(r=>r.billing_id).length],['With balance',records.filter(r=>due(r)>0.005).length],['Previous balances',money(records.reduce((s,r)=>s+Number(r.prior_outstanding||0),0))],['Total outstanding',money(records.reduce((s,r)=>s+due(r),0))],['Pending Admin Posting',records.filter(r=>r.report_status==='PENDING ADMIN POSTING').length],['For Turnover',money(records.reduce((s,r)=>s+Number(r.expected_net_turnover||0),0))],['Commission this month',money(records.reduce((s,r)=>s+monthlyCommission(r),0))],['Reversals for review',records.filter(needsReview).length]]){const box=node('div','metric');box.append(node('strong','',val),document.createTextNode(label));el('summary').append(box);}
+ const totals=renderReport();
+ el('summary').replaceChildren();for(const [label,val] of [['Assigned clients',new Set(records.map(r=>r.account_no)).size],['Current bills',records.filter(r=>r.billing_id).length],['With balance',records.filter(r=>due(r)>0.005).length],['Previous balances',money(records.reduce((s,r)=>s+Number(r.prior_outstanding||0),0))],['Total outstanding',money(records.reduce((s,r)=>s+due(r),0))],['Pending Admin Posting',records.filter(r=>r.report_status==='PENDING ADMIN POSTING').length],['For Turnover',money(totals.net/100)],['Commission this month',money(records.reduce((s,r)=>s+monthlyCommission(r),0))],['Reversals for review',records.filter(needsReview).length]]){const box=node('div','metric');box.append(node('strong','',val),document.createTextNode(label));el('summary').append(box);}
 }
 async function reportPayment(r,b){
  const withdrawal=r.can_withdraw;
@@ -102,7 +222,7 @@ async function reportPayment(r,b){
    closeDetail();
    records=[];
    el('rows').replaceChildren();
-   el('summary').replaceChildren();
+   el('summary').replaceChildren();clearReport();
    if(await load())msg(success);
  }catch(e){
    if(accepted){
@@ -112,7 +232,7 @@ async function reportPayment(r,b){
      closeDetail();
      records=[];
      el('rows').replaceChildren();
-     el('summary').replaceChildren();
+     el('summary').replaceChildren();clearReport();
      msg(e.message+' Refresh and check the report status before trying again.');
    }
  }
@@ -139,7 +259,7 @@ el('logout').onclick=()=>{const old=token;clear();msg('');if(old)fetch(URL_BASE+
  closeDetail();
  records=[];
  el('rows').replaceChildren();
- el('summary').replaceChildren();
+ el('summary').replaceChildren();clearReport();
  msg('');
  try{await load();}
  catch(e){clear();msg(e.message);}
